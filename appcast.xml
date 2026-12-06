@@ -6,15 +6,15 @@
     <description>Keel updates</description>
     <language>en</language>
     <item>
-      <title>Keel 0.1.54</title>
-      <pubDate>Sun, 06 Dec 2026 19:11:43 GMT</pubDate>
-      <sparkle:version>1054</sparkle:version>
-      <sparkle:shortVersionString>0.1.54</sparkle:shortVersionString>
+      <title>Keel 0.1.55</title>
+      <pubDate>Sun, 06 Dec 2026 19:42:51 GMT</pubDate>
+      <sparkle:version>1055</sparkle:version>
+      <sparkle:shortVersionString>0.1.55</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li>Command-line AI tools: set up an AI tool you have on your Mac (such as claude or codex) in Settings › AI. Keel reads its help to fill in how to send the prompt, the model and the output format, then tests it and shows you the answer to accept. A tool that fails a later test is turned off until it's fixed.</li><li>Choose what makes summaries: Apple Intelligence or a tested AI tool. Switch any time; existing summaries stay as they are.</li><li>Link summaries: a link added to an initiative's notes gets a summary of its page, and the notes summary uses it.</li><li>Export a team to one Markdown file, with everything in it, including its summaries, and import it into Keel on another Mac, under the same name or a new one.</li></ul>
-<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.54">Release notes on GitHub</a></p>]]></description>
-      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.54/Keel.dmg" type="application/x-apple-diskimage"
-                 sparkle:edSignature="4kBA4zQRCeiTOjgzBYKAkdZpAsK9u3nb31H/Zv5MppSFFjfleHynI1NlIf4KGyHZCR6axC20BXAk3KP8GIoRDw==" length="7335741"/>
+      <description><![CDATA[<ul><li>For link summaries, an AI tool can now open the link itself instead of Keel reading the page and sending its text. The tool uses its own web access and sign-ins, so pages Keel can't read, such as Confluence through a connection set up in the tool, can be summarized. Turn it on in Settings › AI › Edit… › Links, then use Test Opening a Link.</li></ul>
+<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.55">Release notes on GitHub</a></p>]]></description>
+      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.55/Keel.dmg" type="application/x-apple-diskimage"
+                 sparkle:edSignature="jpD9lknBBZYXlD20J1n6HO2pvTEshlMhXsH8oKGTerqbhWXavvZyHnSAXhqWdCqxamlD/ENa79926r1/jpqTCA==" length="7415752"/>
     </item>
   </channel>
 </rss>

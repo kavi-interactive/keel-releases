@@ -1,9 +1,9 @@
 {
-  "version": "0.1.54",
-  "build": 1054,
+  "version": "0.1.55",
+  "build": 1055,
   "minimumSystemVersion": "26.0",
-  "summary": "AI tools for summaries, link summaries and team export",
-  "dmg": "https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.54/Keel.dmg",
+  "summary": "AI tools can open linked pages themselves",
+  "dmg": "https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.55/Keel.dmg",
   "download": "https://keelplan.app/download/",
-  "notes": "https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.54"
+  "notes": "https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.55"
 }
