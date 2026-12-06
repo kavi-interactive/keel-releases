@@ -6,15 +6,15 @@
     <description>Keel updates</description>
     <language>en</language>
     <item>
-      <title>Keel 0.1.55</title>
-      <pubDate>Sun, 06 Dec 2026 19:42:51 GMT</pubDate>
-      <sparkle:version>1055</sparkle:version>
-      <sparkle:shortVersionString>0.1.55</sparkle:shortVersionString>
+      <title>Keel 0.1.59</title>
+      <pubDate>Sun, 06 Dec 2026 20:07:18 GMT</pubDate>
+      <sparkle:version>1059</sparkle:version>
+      <sparkle:shortVersionString>0.1.59</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li>For link summaries, an AI tool can now open the link itself instead of Keel reading the page and sending its text. The tool uses its own web access and sign-ins, so pages Keel can't read, such as Confluence through a connection set up in the tool, can be summarized. Turn it on in Settings › AI › Edit… › Links, then use Test Opening a Link.</li></ul>
-<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.55">Release notes on GitHub</a></p>]]></description>
-      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.55/Keel.dmg" type="application/x-apple-diskimage"
-                 sparkle:edSignature="jpD9lknBBZYXlD20J1n6HO2pvTEshlMhXsH8oKGTerqbhWXavvZyHnSAXhqWdCqxamlD/ENa79926r1/jpqTCA==" length="7415752"/>
+      <description><![CDATA[
+<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.59">Release notes on GitHub</a></p>]]></description>
+      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.59/Keel.dmg" type="application/x-apple-diskimage"
+                 sparkle:edSignature="sMfLvKmOtWIx6prAEN/bquUSxzRYfe0UqQKYCu5/rswlR9i/+Ig2ESpJiYbVlnWwRfAkeZPdCeG8CsOjGQI4DA==" length="4212221"/>
     </item>
   </channel>
 </rss>
