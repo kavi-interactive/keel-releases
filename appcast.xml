@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Keel</title>
+    <link>https://keelplan.app/</link>
+    <description>Keel updates</description>
+    <language>en</language>
+    <item>
+      <title>Keel 0.1.32</title>
+      <pubDate>Sun, 06 Dec 2026 07:01:59 GMT</pubDate>
+      <sparkle:version>33</sparkle:version>
+      <sparkle:shortVersionString>0.1.32</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Automatic updates:</b> from this version on, Keel installs new versions for you. When one is available, choose <b>Install Update</b> and Keel downloads it, checks it's genuine and relaunches on the new version.</li><li><b>Install on quit:</b> turn on Settings → Updates → "Download and install updates automatically" and updates install quietly when you quit Keel.</li><li>Every update is signed and verified before it's installed.</li></ul>
+<p>Coming from 0.1.31 or earlier? Install this version by hand one last time; after that, updates install themselves.</p>
+<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.32">Release notes on GitHub</a></p>]]></description>
+      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.32/Keel.dmg" type="application/x-apple-diskimage"
+                 sparkle:edSignature="vwOsOzexibw0NSxBVzY2RI1NmT72LewWySHsdutwtUcaQfOLIlFilebDOsAj3c/wHQXQlF4su+tbVsJpemY7Cg==" length="5255457"/>
+    </item>
+  </channel>
+</rss>

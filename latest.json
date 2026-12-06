@@ -1,9 +1,9 @@
 {
-  "version": "0.1.31",
-  "build": 32,
+  "version": "0.1.32",
+  "build": 33,
   "minimumSystemVersion": "26.0",
-  "summary": "Sprint planning: plans, a Sprint field on activities, Slack usernames and Copy for Slack",
-  "dmg": "https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.31/Keel.dmg",
+  "summary": "Keel now updates itself",
+  "dmg": "https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.32/Keel.dmg",
   "download": "https://keelplan.app/download/",
-  "notes": "https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.31"
+  "notes": "https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.32"
 }
