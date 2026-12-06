@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icon.png">
   <meta property="og:title" content="Keel for Mac">
   <meta property="og:description" content="Plan the quarter. Skip the spreadsheet.">
-  <meta property="og:image" content="https://keel-project.com/shots/hero-light.png">
+  <meta property="og:image" content="https://keelplan.app/shots/hero-light.png">
   <style>
     :root {
       --ocean: #082E38; --ocean-2: #0E3F4B; --mint: #78E6CD; --mint-deep: #2A9D86;
@@ -458,7 +458,7 @@
       downloadStarted.timer = setTimeout(() => toast.classList.remove("show"), 7000);
     }
     document.querySelectorAll(".js-download").forEach(link => link.addEventListener("click", downloadStarted));
-    // keel-project.com/download/ lands here with ?download: start the download from the home page.
+    // keelplan.app/download/ lands here with ?download: start the download from the home page.
     if (new URLSearchParams(location.search).has("download")) {
       history.replaceState(null, "", location.pathname + location.hash);
       location.href = installer;
