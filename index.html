@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#082E38">
   <title>Keel — plan your team's initiatives on the Mac</title>
   <meta name="description" content="Keel is a native macOS app for teams to plan initiatives and their activities: custom fields, grouped views, boards, and PDF and Excel exports.">
   <link rel="icon" type="image/png" href="favicon.png">
@@ -14,6 +16,16 @@
     :root {
       --ocean: #082E38; --ocean-2: #0E3F4B; --mint: #78E6CD; --mint-deep: #2A9D86;
       --ink: #102A31; --muted: #5B6F75; --paper: #F5FAF8; --card: #FFFFFF; --line: #DDE8E5;
+      --link: var(--mint-deep); --dot: #E3F6F1; --step: var(--ocean); --step-text: var(--mint);
+      --cta: var(--ocean); --cta-text: #FFFFFF; --hero-edge: transparent;
+    }
+    /* Follows the visitor's system appearance. */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #E4F1EE; --muted: #9AB3AD; --paper: #061F26; --card: #0C2B33; --line: #18414B;
+        --link: var(--mint); --dot: rgba(120,230,205,.13); --step: #11414C; --step-text: var(--mint);
+        --cta: var(--mint); --cta-text: var(--ocean); --hero-edge: #14404A;
+      }
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -21,13 +33,14 @@
       margin: 0; color: var(--ink); background: var(--paper);
       font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     }
-    a { color: var(--mint-deep); }
+    a { color: var(--link); }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
     header.hero {
       color: #fff; text-align: center;
       background: radial-gradient(1200px 500px at 50% -10%, var(--ocean-2), var(--ocean) 60%);
       padding: 88px 0 96px;
+      border-bottom: 1px solid var(--hero-edge);
     }
     .hero img.icon {
       width: 132px; height: 132px;
@@ -52,7 +65,7 @@
 
     .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .feature { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; }
-    .feature .dot { width: 34px; height: 34px; border-radius: 10px; background: #E3F6F1; display: grid; place-items: center; margin-bottom: 12px; }
+    .feature .dot { width: 34px; height: 34px; border-radius: 10px; background: var(--dot); display: grid; place-items: center; margin-bottom: 12px; }
     .feature .dot span { width: 12px; height: 12px; border-radius: 50%; background: var(--mint-deep); }
     .feature h3 { margin: 0 0 6px; font-size: 18px; }
     .feature p { margin: 0; color: var(--muted); font-size: 15.5px; }
@@ -63,12 +76,12 @@
     .step::before {
       counter-increment: step; content: counter(step);
       display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
-      background: var(--ocean); color: var(--mint); font-weight: 700; margin-bottom: 10px;
+      background: var(--step); color: var(--step-text); font-weight: 700; margin-bottom: 10px;
     }
     .step h3 { margin: 0 0 4px; font-size: 17px; }
     .step p { margin: 0; color: var(--muted); font-size: 15px; }
     .install .cta { text-align: center; margin-top: 40px; }
-    .install .button { background: var(--ocean); color: #fff; box-shadow: none; }
+    .install .button { background: var(--cta); color: var(--cta-text); box-shadow: none; }
 
     footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; text-align: center; }
     footer a { color: var(--muted); }
