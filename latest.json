@@ -1,9 +1,9 @@
 {
-  "version": "0.1.4",
-  "build": 5,
+  "version": "0.1.12",
+  "build": 13,
   "minimumSystemVersion": "26.0",
-  "summary": "First public release: three-level table grouping, grouped PDF/Excel exports, appearance settings, notarized installer",
-  "dmg": "https://github.com/hi2karthik/keel-releases/releases/download/v0.1.4/Keel.dmg",
+  "summary": "Updates from inside Keel, a refreshed look, and cleaner PDF and Excel exports",
+  "dmg": "https://github.com/hi2karthik/keel-releases/releases/download/v0.1.12/Keel.dmg",
   "download": "https://keel-project.com/download/",
-  "notes": "https://github.com/hi2karthik/keel-releases/releases/tag/v0.1.4"
+  "notes": "https://github.com/hi2karthik/keel-releases/releases/tag/v0.1.12"
 }
