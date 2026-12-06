@@ -6,18 +6,15 @@
     <description>Keel updates</description>
     <language>en</language>
     <item>
-      <title>Keel 0.1.47</title>
-      <pubDate>Sun, 06 Dec 2026 09:00:32 GMT</pubDate>
-      <sparkle:version>1047</sparkle:version>
-      <sparkle:shortVersionString>0.1.47</sparkle:shortVersionString>
+      <title>Keel 0.1.54</title>
+      <pubDate>Sun, 06 Dec 2026 19:11:43 GMT</pubDate>
+      <sparkle:version>1054</sparkle:version>
+      <sparkle:shortVersionString>0.1.54</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p>Initiative notes</p>
-<ul><li>A <b>Notes</b> tab on every initiative keeps its notes together: notes written in Keel (Markdown), links to Confluence pages or any web page, and Markdown or text files on your Mac.</li><li>Add them with <b>Add</b> (New Note, Add Link…, Add Files…), or drop files and links onto the tab.</li><li>Links open in your browser and can carry your own notes. Notes and files show formatted, with <b>Edit</b> to change them.</li><li>Files stay where they are: Keel follows them when they move, saves your edits back, keeps a copy if the file goes missing, and asks before overwriting changes made in another app.</li></ul>
-<p>Notes summary</p>
-<ul><li><b>Settings → Initiative Notes → Summarize initiative notes</b> (off by default). Turning it on checks that Apple Intelligence is available on your Mac, and says why when it isn't.</li><li>A <b>Summary</b> at the top of each Notes tab: an overview, key points, decisions, open questions and next steps, made from all the initiative's notes together. Each point cites its notes; click a citation to open the note.</li><li>Made on your Mac with Apple Intelligence: your notes don't leave it. <b>Regenerate</b> remakes it, and it tells you when notes have changed since.</li></ul>
-<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.47">Release notes on GitHub</a></p>]]></description>
-      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.47/Keel.dmg" type="application/x-apple-diskimage"
-                 sparkle:edSignature="Zzp03MnuZVfPOEg+s8067IK0auoGU0XlFdL/2TDMPZneW7rA1zlR7DfSN9zRWiT6HGe31sRrACPwAC8BmX8UDQ==" length="6315942"/>
+      <description><![CDATA[<ul><li>Command-line AI tools: set up an AI tool you have on your Mac (such as claude or codex) in Settings › AI. Keel reads its help to fill in how to send the prompt, the model and the output format, then tests it and shows you the answer to accept. A tool that fails a later test is turned off until it's fixed.</li><li>Choose what makes summaries: Apple Intelligence or a tested AI tool. Switch any time; existing summaries stay as they are.</li><li>Link summaries: a link added to an initiative's notes gets a summary of its page, and the notes summary uses it.</li><li>Export a team to one Markdown file, with everything in it, including its summaries, and import it into Keel on another Mac, under the same name or a new one.</li></ul>
+<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.54">Release notes on GitHub</a></p>]]></description>
+      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.54/Keel.dmg" type="application/x-apple-diskimage"
+                 sparkle:edSignature="4kBA4zQRCeiTOjgzBYKAkdZpAsK9u3nb31H/Zv5MppSFFjfleHynI1NlIf4KGyHZCR6axC20BXAk3KP8GIoRDw==" length="7335741"/>
     </item>
   </channel>
 </rss>
