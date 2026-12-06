@@ -1,9 +1,9 @@
 {
-  "version": "0.1.45",
-  "build": 1045,
+  "version": "0.1.47",
+  "build": 1047,
   "minimumSystemVersion": "26.0",
-  "summary": "Standup notes and themes",
-  "dmg": "https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.45/Keel.dmg",
+  "summary": "Initiative notes and summaries",
+  "dmg": "https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.47/Keel.dmg",
   "download": "https://keelplan.app/download/",
-  "notes": "https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.45"
+  "notes": "https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.47"
 }

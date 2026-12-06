@@ -6,20 +6,18 @@
     <description>Keel updates</description>
     <language>en</language>
     <item>
-      <title>Keel 0.1.45</title>
-      <pubDate>Sun, 06 Dec 2026 08:19:25 GMT</pubDate>
-      <sparkle:version>1045</sparkle:version>
-      <sparkle:shortVersionString>0.1.45</sparkle:shortVersionString>
+      <title>Keel 0.1.47</title>
+      <pubDate>Sun, 06 Dec 2026 09:00:32 GMT</pubDate>
+      <sparkle:version>1047</sparkle:version>
+      <sparkle:shortVersionString>0.1.47</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p>Standup notes</p>
-<ul><li><b>Standup</b> in the sidebar: a standup for each day, with a section of notes per member and the previous standup's notes alongside for reference.</li><li>Tag a note to the activities it's about: it shows on the activity as a comment that links back to the standup and stays in sync as you edit the note.</li><li>Tags show the initiative with the activity ("Billing Platform › Usage metering service").</li><li>Drag members (or right-click: Move Up/Down, to Top/Bottom) to put them in your standup's order; new standups keep it.</li></ul>
-<p>Themes</p>
-<ul><li><b>Settings → Theme</b>: choose Keel's colours — Default, Earthy, Modern, Sunset, Breeze or Midnight. The change applies straight away.</li></ul>
-<p>Also</p>
-<ul><li>A refreshed welcome screen.</li></ul>
-<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.45">Release notes on GitHub</a></p>]]></description>
-      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.45/Keel.dmg" type="application/x-apple-diskimage"
-                 sparkle:edSignature="70FPO9VJ2NWwIC/A3OS+GsBdFr2cFoNruoNC1DGWVAkzNEQRb4/j4LduQF+KxdE+69PyHTXHYPyDx/QqejF5Dg==" length="5755562"/>
+      <description><![CDATA[<p>Initiative notes</p>
+<ul><li>A <b>Notes</b> tab on every initiative keeps its notes together: notes written in Keel (Markdown), links to Confluence pages or any web page, and Markdown or text files on your Mac.</li><li>Add them with <b>Add</b> (New Note, Add Link…, Add Files…), or drop files and links onto the tab.</li><li>Links open in your browser and can carry your own notes. Notes and files show formatted, with <b>Edit</b> to change them.</li><li>Files stay where they are: Keel follows them when they move, saves your edits back, keeps a copy if the file goes missing, and asks before overwriting changes made in another app.</li></ul>
+<p>Notes summary</p>
+<ul><li><b>Settings → Initiative Notes → Summarize initiative notes</b> (off by default). Turning it on checks that Apple Intelligence is available on your Mac, and says why when it isn't.</li><li>A <b>Summary</b> at the top of each Notes tab: an overview, key points, decisions, open questions and next steps, made from all the initiative's notes together. Each point cites its notes; click a citation to open the note.</li><li>Made on your Mac with Apple Intelligence: your notes don't leave it. <b>Regenerate</b> remakes it, and it tells you when notes have changed since.</li></ul>
+<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.47">Release notes on GitHub</a></p>]]></description>
+      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.47/Keel.dmg" type="application/x-apple-diskimage"
+                 sparkle:edSignature="Zzp03MnuZVfPOEg+s8067IK0auoGU0XlFdL/2TDMPZneW7rA1zlR7DfSN9zRWiT6HGe31sRrACPwAC8BmX8UDQ==" length="6315942"/>
     </item>
   </channel>
 </rss>
