@@ -63,7 +63,6 @@
     .button.solid { background: var(--cta); color: var(--cta-text); font-size: 16px; padding: 12px 22px; }
     .button.ghost { color: #CFE9E2; font-size: 17px; padding: 15px 10px; }
     .button.ghost:hover { color: #fff; }
-    .button.outline { border: 1.5px solid var(--line); color: var(--ink); font-size: 16px; padding: 11px 20px; background: var(--card); }
 
     /* Hero */
     header.hero {
@@ -127,7 +126,7 @@
     .exports li strong { display: block; font-size: 17px; }
     .exports li span { color: var(--muted); font-size: 15.5px; }
     .exports .downloads { display: flex; gap: 10px; flex-wrap: wrap; }
-    .exports .note { color: var(--muted); font-size: 13.5px; margin-top: 14px; }
+    .exports .note { color: var(--muted); font-size: 14px; margin-top: 14px; line-height: 1.6; }
 
     /* Made for the Mac */
     .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
@@ -192,7 +191,7 @@
         <a href="#exports">Exports</a>
         <a href="#faq">FAQ</a>
       </div>
-      <a class="button small js-download" href="https://github.com/hi2karthik/keel-releases/releases/latest/download/Keel.dmg">Download</a>
+      <a class="button small js-download" href="https://github.com/kavi-interactive/keel-releases/releases/latest/download/Keel.dmg">Download</a>
     </div>
   </nav>
 
@@ -201,7 +200,7 @@
       <h1>Plan the quarter.<br><span>Skip the spreadsheet.</span></h1>
       <p class="tagline">Keel is a Mac app for teams that plan in initiatives. Keep every activity, owner, status and date in one place, see it the way each meeting needs, and hand out exports people actually read.</p>
       <div class="actions">
-        <a class="button mint js-download" href="https://github.com/hi2karthik/keel-releases/releases/latest/download/Keel.dmg">
+        <a class="button mint js-download" href="https://github.com/kavi-interactive/keel-releases/releases/latest/download/Keel.dmg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
           Download for Mac
         </a>
@@ -347,10 +346,10 @@
             <li><strong>Ready for Excel</strong><span>Numbers and dates stay typed, columns fit their content, and it prints one page wide.</span></li>
           </ul>
           <div class="downloads">
-            <a class="button solid" href="samples/keel-sample-export.pdf">Sample PDF</a>
-            <a class="button outline" href="samples/keel-sample-export.xlsx">Sample Excel</a>
+            <a class="button solid" href="samples/keel-sample-export.pdf" target="_blank" rel="noopener">View a sample PDF ↗</a>
           </div>
-          <p class="note">Exported by Keel from its built-in sample team.</p>
+          <p class="note">Exported by Keel from its built-in sample team.
+            Prefer spreadsheets? <a href="samples/keel-sample-export.xlsx" download>Download the Excel version</a>.</p>
         </div>
       </div>
     </div>
@@ -429,7 +428,7 @@
       <img src="icon.png" alt="">
       <h2>Your next planning review, sorted</h2>
       <p>Download Keel and explore it with the built-in sample team.</p>
-      <a class="button mint js-download" href="https://github.com/hi2karthik/keel-releases/releases/latest/download/Keel.dmg">
+      <a class="button mint js-download" href="https://github.com/kavi-interactive/keel-releases/releases/latest/download/Keel.dmg">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
         Download for Mac
       </a>
@@ -439,7 +438,7 @@
   <footer>
     <div class="wrap">
       <span>© 2026 Kavi Interactive LLC</span>
-      <span><a href="#features">Features</a><a href="#faq">FAQ</a><a href="https://github.com/hi2karthik/keel-releases/releases">Release notes</a></span>
+      <span><a href="#features">Features</a><a href="#faq">FAQ</a><a href="https://github.com/kavi-interactive/keel-releases/releases">Release notes</a></span>
     </div>
   </footer>
 
@@ -450,7 +449,7 @@
 
   <script>
     // Download buttons fetch the installer directly, so the page stays put; confirm it started.
-    const installer = "https://github.com/hi2karthik/keel-releases/releases/latest/download/Keel.dmg";
+    const installer = "https://github.com/kavi-interactive/keel-releases/releases/latest/download/Keel.dmg";
     const toast = document.getElementById("toast");
     function downloadStarted() {
       toast.classList.add("show");
