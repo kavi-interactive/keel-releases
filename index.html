@@ -6,143 +6,465 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#082E38">
   <title>Keel — plan your team's initiatives on the Mac</title>
-  <meta name="description" content="Keel is a native macOS app for teams to plan initiatives and their activities: custom fields, grouped views, boards, and PDF and Excel exports.">
+  <meta name="description" content="Keel is a Mac app for teams that plan in initiatives: grouped tables, boards, planning fields, threaded discussion and exports people actually read.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <meta property="og:title" content="Keel for Mac">
-  <meta property="og:description" content="Plan your team's initiatives and activities in a native macOS app.">
-  <meta property="og:image" content="https://keel-project.com/icon.png">
+  <meta property="og:description" content="Plan the quarter. Skip the spreadsheet.">
+  <meta property="og:image" content="https://keel-project.com/shots/hero-light.png">
   <style>
     :root {
       --ocean: #082E38; --ocean-2: #0E3F4B; --mint: #78E6CD; --mint-deep: #2A9D86;
       --ink: #102A31; --muted: #5B6F75; --paper: #F5FAF8; --card: #FFFFFF; --line: #DDE8E5;
-      --link: var(--mint-deep); --dot: #E3F6F1; --step: var(--ocean); --step-text: var(--mint);
-      --cta: var(--ocean); --cta-text: #FFFFFF; --hero-edge: transparent;
+      --link: var(--mint-deep); --kicker: #1F7A6C; --tint: #E3F6F1; --nav: rgba(245,250,248,.82);
+      --shadow: 0 24px 60px rgba(8,46,56,.16), 0 4px 14px rgba(8,46,56,.08);
+      --titlebar: #ECF1F0; --dot-a: #FF5F57; --dot-b: #FEBC2E; --dot-c: #28C840;
+      --cta: var(--ocean); --cta-text: #FFFFFF; --before: #B4544B;
     }
     /* Follows the visitor's system appearance. */
     @media (prefers-color-scheme: dark) {
       :root {
         --ink: #E4F1EE; --muted: #9AB3AD; --paper: #061F26; --card: #0C2B33; --line: #18414B;
-        --link: var(--mint); --dot: rgba(120,230,205,.13); --step: #11414C; --step-text: var(--mint);
-        --cta: var(--mint); --cta-text: var(--ocean); --hero-edge: #14404A;
+        --link: var(--mint); --kicker: var(--mint); --tint: rgba(120,230,205,.10); --nav: rgba(6,31,38,.78);
+        --shadow: 0 24px 60px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.25);
+        --titlebar: #1D2B2F; --cta: var(--mint); --cta-text: var(--ocean); --before: #E2877E;
       }
     }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
       margin: 0; color: var(--ink); background: var(--paper);
       font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     }
     a { color: var(--link); }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    header.hero {
-      color: #fff; text-align: center;
-      background: radial-gradient(1200px 500px at 50% -10%, var(--ocean-2), var(--ocean) 60%);
-      padding: 88px 0 96px;
-      border-bottom: 1px solid var(--hero-edge);
+    /* Navigation */
+    nav.top {
+      position: sticky; top: 0; z-index: 10; background: var(--nav);
+      backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-    .hero img.icon {
-      width: 132px; height: 132px;
-      /* The icon is ocean on an ocean background: a faint mint rim and glow lift it off the page. */
-      filter: drop-shadow(0 0 1px rgba(120,230,205,.55)) drop-shadow(0 0 24px rgba(120,230,205,.18)) drop-shadow(0 18px 30px rgba(0,0,0,.35));
-    }
-    .hero h1 { font-size: 56px; line-height: 1.05; margin: 22px 0 10px; letter-spacing: -0.02em; }
-    .hero p.tagline { font-size: 22px; color: #CFE9E2; margin: 0 auto 34px; max-width: 640px; }
+    nav.top .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 19px; }
+    .brand img { width: 30px; height: 30px; }
+    nav.top .links { display: flex; gap: 22px; margin-left: auto; }
+    nav.top .links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    nav.top .links a:hover { color: var(--ink); }
     .button {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--mint); color: var(--ocean); text-decoration: none;
-      font-weight: 650; font-size: 18px; padding: 15px 28px; border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(120,230,205,.25); transition: transform .15s ease, box-shadow .15s ease;
+      display: inline-flex; align-items: center; gap: 9px; border-radius: 999px; text-decoration: none;
+      font-weight: 650; transition: transform .15s ease, box-shadow .15s ease;
     }
-    .button:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(120,230,205,.35); }
-    .button svg { width: 20px; height: 20px; }
-    .hero .meta { margin-top: 16px; font-size: 14px; color: #9FC4BB; }
+    .button:hover { transform: translateY(-1px); }
+    .button svg { width: 18px; height: 18px; flex: none; }
+    .button.small { background: var(--cta); color: var(--cta-text); font-size: 14px; padding: 8px 16px; }
+    .button.mint { background: var(--mint); color: var(--ocean); font-size: 18px; padding: 15px 28px; box-shadow: 0 8px 24px rgba(120,230,205,.25); }
+    .button.solid { background: var(--cta); color: var(--cta-text); font-size: 16px; padding: 12px 22px; }
+    .button.ghost { color: #CFE9E2; font-size: 17px; padding: 15px 10px; }
+    .button.ghost:hover { color: #fff; }
+    .button.outline { border: 1.5px solid var(--line); color: var(--ink); font-size: 16px; padding: 11px 20px; background: var(--card); }
 
-    section { padding: 72px 0; }
-    section h2 { font-size: 32px; letter-spacing: -0.01em; margin: 0 0 8px; text-align: center; }
-    section p.lead { text-align: center; color: var(--muted); margin: 0 auto 40px; max-width: 620px; }
-
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .feature { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; }
-    .feature .dot { width: 34px; height: 34px; border-radius: 10px; background: var(--dot); display: grid; place-items: center; margin-bottom: 12px; }
-    .feature .dot span { width: 12px; height: 12px; border-radius: 50%; background: var(--mint-deep); }
-    .feature h3 { margin: 0 0 6px; font-size: 18px; }
-    .feature p { margin: 0; color: var(--muted); font-size: 15.5px; }
-
-    .install { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
-    .step { padding: 8px 8px 0; text-align: center; }
-    .step::before {
-      counter-increment: step; content: counter(step);
-      display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
-      background: var(--step); color: var(--step-text); font-weight: 700; margin-bottom: 10px;
+    /* Hero */
+    header.hero {
+      color: #fff; text-align: center; padding: 76px 0 0;
+      background: radial-gradient(1100px 520px at 50% -10%, var(--ocean-2), var(--ocean) 62%);
     }
-    .step h3 { margin: 0 0 4px; font-size: 17px; }
-    .step p { margin: 0; color: var(--muted); font-size: 15px; }
-    .install .cta { text-align: center; margin-top: 40px; }
-    .install .button { background: var(--cta); color: var(--cta-text); box-shadow: none; }
+    .hero h1 { font-size: 60px; line-height: 1.04; margin: 0 0 18px; letter-spacing: -0.025em; }
+    .hero h1 span { color: var(--mint); }
+    .hero p.tagline { font-size: 21px; color: #CFE9E2; margin: 0 auto 32px; max-width: 700px; }
+    .hero .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .hero .meta { margin: 14px 0 48px; font-size: 14px; color: #9FC4BB; }
+    .hero .stage { margin-bottom: -150px; position: relative; }
+    .hero-spacer { height: 150px; }
 
-    footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; text-align: center; }
-    footer a { color: var(--muted); }
+    /* A drawn Mac window around screenshots */
+    .window { border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); border: 1px solid var(--line); text-align: left; }
+    .window .bar { height: 34px; background: var(--titlebar); display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+    .window .bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+    .window .bar i:nth-child(1) { background: var(--dot-a); }
+    .window .bar i:nth-child(2) { background: var(--dot-b); }
+    .window .bar i:nth-child(3) { background: var(--dot-c); }
+    .window .bar span { flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); margin-right: 52px; }
+    .window img { width: 100%; }
 
-    @media (max-width: 820px) {
-      .features, .steps { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 44px; }
-      .hero p.tagline { font-size: 19px; }
+    /* Sections */
+    section { padding: 88px 0; }
+    .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--kicker); margin: 0 0 10px; }
+    h2 { font-size: 40px; line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 14px; }
+    .center { text-align: center; }
+    p.lead { color: var(--muted); font-size: 19px; margin: 0 auto; max-width: 640px; }
+
+    /* Before / after */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 44px; }
+    .compare > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px 30px; }
+    .compare h3 { margin: 0 0 14px; font-size: 20px; }
+    .compare ul { list-style: none; margin: 0; padding: 0; }
+    .compare li { position: relative; padding: 9px 0 9px 32px; border-top: 1px solid var(--line); color: var(--muted); }
+    .compare li:first-child { border-top: 0; }
+    .compare li::before { position: absolute; left: 0; top: 9px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+    .compare .before li::before { content: "×"; color: var(--before); background: color-mix(in srgb, var(--before) 14%, transparent); }
+    .compare .after { border-color: color-mix(in srgb, var(--mint-deep) 45%, var(--line)); }
+    .compare .after li { color: var(--ink); }
+    .compare .after li::before { content: "✓"; color: var(--mint-deep); background: var(--tint); }
+
+    /* Feature rows */
+    .feature { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; padding: 56px 0; }
+    .feature.flip { grid-template-columns: 7fr 5fr; }
+    .feature.flip .copy { order: 2; }
+    .feature h3 { font-size: 32px; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 12px; }
+    .feature p { color: var(--muted); margin: 0 0 18px; }
+    .feature ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .feature li { position: relative; padding-left: 28px; font-size: 16px; }
+    .feature li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--mint-deep); box-shadow: 0 0 0 5px var(--tint); }
+    .feature .narrow { max-width: 360px; margin: 0 auto; }
+
+    /* Exports */
+    .exports { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .exports .grid { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center; margin-top: 44px; }
+    .paper { border-radius: 6px; box-shadow: var(--shadow); border: 1px solid var(--line); background: #fff; transform: rotate(-1.2deg); }
+    .exports ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 16px; }
+    .exports li strong { display: block; font-size: 17px; }
+    .exports li span { color: var(--muted); font-size: 15.5px; }
+    .exports .downloads { display: flex; gap: 10px; flex-wrap: wrap; }
+    .exports .note { color: var(--muted); font-size: 13.5px; margin-top: 14px; }
+
+    /* Made for the Mac */
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .tile svg { width: 26px; height: 26px; color: var(--mint-deep); margin-bottom: 10px; }
+    .tile h3 { margin: 0 0 6px; font-size: 17px; }
+    .tile p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 40px auto 0; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+    .faq summary { cursor: pointer; list-style: none; padding: 16px 36px 16px 0; font-weight: 650; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 6px; top: 12px; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { margin: 0 0 18px; color: var(--muted); }
+
+    /* Closing call to action */
+    .closing { text-align: center; color: #fff; background: radial-gradient(900px 400px at 50% 120%, var(--ocean-2), var(--ocean) 70%); }
+    .closing h2 { color: #fff; }
+    .closing p { color: #CFE9E2; margin: 0 0 30px; font-size: 19px; }
+    .closing img { width: 84px; height: 84px; margin: 0 auto 22px; }
+
+    /* Shown when a download starts. */
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; z-index: 20; transform: translate(-50%, 24px); opacity: 0;
+      display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px);
+      background: var(--ocean); color: #E4F1EE; border: 1px solid #14404A; border-radius: 14px;
+      padding: 14px 18px; box-shadow: 0 18px 40px rgba(0,0,0,.28); font-size: 15px;
+      transition: opacity .25s ease, transform .25s ease; pointer-events: none;
     }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .toast svg { width: 22px; height: 22px; color: var(--mint); flex: none; }
+    .toast strong { color: #fff; }
+
+    footer { padding: 30px 0 44px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--muted); margin-left: 18px; }
+
+    @media (max-width: 900px) {
+      nav.top .links { display: none; }
+      nav.top .button.small { margin-left: auto; }
+      .hero h1 { font-size: 42px; }
+      .hero p.tagline { font-size: 18px; }
+      .hero .stage { margin-bottom: -60px; }
+      .hero-spacer { height: 60px; }
+      h2 { font-size: 31px; }
+      .compare, .feature, .feature.flip, .exports .grid { grid-template-columns: 1fr; gap: 28px; }
+      .feature.flip .copy { order: 0; }
+      .tiles { grid-template-columns: 1fr 1fr; }
+      .window .bar span { display: none; }
+    }
+    @media (max-width: 520px) { .tiles { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+  <nav class="top">
+    <div class="wrap">
+      <a class="brand" href="#"><img src="icon.png" alt="">Keel</a>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#exports">Exports</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="button small js-download" href="https://github.com/hi2karthik/keel-releases/releases/latest/download/Keel.dmg">Download</a>
+    </div>
+  </nav>
+
   <header class="hero">
     <div class="wrap">
-      <img class="icon" src="icon.png" alt="Keel app icon">
-      <h1>Keel</h1>
-      <p class="tagline">Plan your team's initiatives and the activities that deliver them, in a fast, native Mac app.</p>
-      <a class="button" href="download/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-        Download for Mac
-      </a>
+      <h1>Plan the quarter.<br><span>Skip the spreadsheet.</span></h1>
+      <p class="tagline">Keel is a Mac app for teams that plan in initiatives. Keep every activity, owner, status and date in one place, see it the way each meeting needs, and hand out exports people actually read.</p>
+      <div class="actions">
+        <a class="button mint js-download" href="https://github.com/hi2karthik/keel-releases/releases/latest/download/Keel.dmg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Download for Mac
+        </a>
+        <a class="button ghost" href="#exports">See a sample export →</a>
+      </div>
       <p class="meta"><span id="version">Version 0.1.12</span> · macOS 26 or later · Apple silicon &amp; Intel</p>
+      <div class="stage window">
+        <div class="bar"><i></i><i></i><i></i><span>Northwind Studio — All Activities</span></div>
+        <picture>
+          <source srcset="shots/hero-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="shots/hero-light.png" width="2360" height="1200" alt="Keel's list of activities with initiatives, assignees, status, priority, target quarter and due date">
+        </picture>
+      </div>
     </div>
   </header>
+  <div class="hero-spacer"></div>
 
   <section>
-    <div class="wrap">
-      <h2>Everything a planning team needs</h2>
-      <p class="lead">Keep initiatives, owners, dates and status in one place, and look at them the way each meeting needs.</p>
-      <div class="features">
-        <div class="feature"><div class="dot"><span></span></div><h3>Initiatives &amp; activities</h3><p>Each initiative holds its activities, with several assignees, notes in Markdown and threaded comments.</p></div>
-        <div class="feature"><div class="dot"><span></span></div><h3>Your own fields</h3><p>Text, numbers, choices, dates, quarters and deadlines that follow your fiscal year. Values carry over and roll up.</p></div>
-        <div class="feature"><div class="dot"><span></span></div><h3>Saved views</h3><p>Tables grouped up to three levels deep, or boards you drag cards across. Filters and sorting saved per view.</p></div>
-        <div class="feature"><div class="dot"><span></span></div><h3>Exports that read well</h3><p>Send any view to PDF or Excel with its grouping intact, complete values and clear breaks between groups.</p></div>
-        <div class="feature"><div class="dot"><span></span></div><h3>Built for the Mac</h3><p>A native SwiftUI app with keyboard shortcuts and Light, Dark or System appearance.</p></div>
-        <div class="feature"><div class="dot"><span></span></div><h3>Your data stays local</h3><p>Everything is stored on your Mac. Keel is signed and notarized by Apple.</p></div>
+    <div class="wrap center">
+      <p class="kicker">Why Keel</p>
+      <h2>Planning, before and after</h2>
+      <p class="lead">Most team plans live in a spreadsheet that grew one tab per meeting. Keel keeps one plan and gives every meeting its own view of it.</p>
+      <div class="compare" style="text-align:left">
+        <div class="before">
+          <h3>Before</h3>
+          <ul>
+            <li>A tab for every meeting, each slightly out of date</li>
+            <li>Status colours that mean something different on each tab</li>
+            <li>Copying rows into slides before every review</li>
+            <li>“Which version is the current one?”</li>
+          </ul>
+        </div>
+        <div class="after">
+          <h3>With Keel</h3>
+          <ul>
+            <li>One list of activities, organised under initiatives</li>
+            <li>A saved view for each meeting, one click away</li>
+            <li>Fields and colours defined once and used everywhere</li>
+            <li>A PDF or Excel export in two clicks, always current</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="install">
+  <section id="features" style="padding-top:24px">
     <div class="wrap">
-      <h2>Install in a minute</h2>
-      <p class="lead">Keel runs on macOS 26 or later, on Apple silicon and Intel Macs.</p>
-      <div class="steps">
-        <div class="step"><h3>Download</h3><p>Get <strong>Keel.dmg</strong> with the button below.</p></div>
-        <div class="step"><h3>Drag to Applications</h3><p>Open the disk image and drag Keel into your Applications folder.</p></div>
-        <div class="step"><h3>Open Keel</h3><p>Launch it from Applications or Launchpad, then create a team or explore the sample.</p></div>
+      <div class="feature">
+        <div class="copy">
+          <p class="kicker">Grouped tables</p>
+          <h3>See the plan the way the meeting thinks</h3>
+          <p>Group activities by initiative, status, owner or any field, up to three levels deep. Collapse what you don't need, with counts at every level.</p>
+          <ul>
+            <li>Sort and filter within the groups</li>
+            <li>Save it as a view for next week</li>
+            <li>Several people on one activity</li>
+          </ul>
+        </div>
+        <div class="window">
+          <div class="bar"><i></i><i></i><i></i><span>Grouped by Initiative › Status</span></div>
+          <picture>
+            <source srcset="shots/table-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="shots/table-light.png" width="1440" height="1080" alt="Activities grouped by initiative and status" loading="lazy">
+          </picture>
+        </div>
       </div>
-      <div class="cta"><a class="button" href="download/">Download Keel</a></div>
+
+      <div class="feature flip">
+        <div class="copy">
+          <p class="kicker">Boards</p>
+          <h3>Move work across the board</h3>
+          <p>Show any view as a board, with columns by status, owner, initiative or any choice field. Drag a card and its value changes with it.</p>
+          <ul>
+            <li>Cards show the fields you choose</li>
+            <li>Owner boards handle shared work</li>
+            <li>Add an activity straight into a column</li>
+          </ul>
+        </div>
+        <div class="window">
+          <div class="bar"><i></i><i></i><i></i><span>Status Board</span></div>
+          <picture>
+            <source srcset="shots/board-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="shots/board-light.png" width="1388" height="1120" alt="A board with Backlog, To Do and In Progress columns of activity cards" loading="lazy">
+          </picture>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="copy">
+          <p class="kicker">Planning fields</p>
+          <h3>Fields that speak planning</h3>
+          <p>Define your team's fields once and use them on activities, initiatives or both, including the kinds of dates planners actually use.</p>
+          <ul>
+            <li>Quarters and deadlines that follow your fiscal year</li>
+            <li>Values carry over from the initiative</li>
+            <li>Initiative totals and dates roll up from activities</li>
+          </ul>
+        </div>
+        <div class="window">
+          <div class="bar"><i></i><i></i><i></i><span>Field library</span></div>
+          <picture>
+            <source srcset="shots/fields-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="shots/fields-light.png" width="1520" height="1304" alt="The field library: choices, numbers, dates, quarters and deadlines for activities and initiatives" loading="lazy">
+          </picture>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="copy">
+          <p class="kicker">Activity details</p>
+          <h3>The whole story, next to the work</h3>
+          <p>Each activity keeps its fields, notes and discussion together, so decisions don't get lost in chat threads and meeting notes.</p>
+          <ul>
+            <li>Threaded comments and replies</li>
+            <li>Notes with Markdown formatting</li>
+            <li>Every field editable in one place</li>
+          </ul>
+        </div>
+        <div class="window narrow">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <picture>
+            <source srcset="shots/activity-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="shots/activity-light.png" width="852" height="2000" alt="An activity's details with its fields and a threaded discussion" loading="lazy">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="exports" id="exports">
+    <div class="wrap">
+      <div class="center">
+        <p class="kicker">Exports</p>
+        <h2>Exports you can hand to anyone</h2>
+        <p class="lead">Any view becomes a clean PDF for reading or a real Excel workbook for working, with its grouping kept and nothing cut off.</p>
+      </div>
+      <div class="grid">
+        <img class="paper" src="shots/export-page.png" width="1684" height="1190" alt="Page one of a PDF export, grouped by initiative and status" loading="lazy">
+        <div>
+          <ul>
+            <li><strong>Grouping carried over</strong><span>Grouped columns come first. Each top-level group is shaded, and a line separates its subgroups.</span></li>
+            <li><strong>Complete values</strong><span>Long titles wrap onto more lines instead of being cut off.</span></li>
+            <li><strong>Ready for Excel</strong><span>Numbers and dates stay typed, columns fit their content, and it prints one page wide.</span></li>
+          </ul>
+          <div class="downloads">
+            <a class="button solid" href="samples/keel-sample-export.pdf">Sample PDF</a>
+            <a class="button outline" href="samples/keel-sample-export.xlsx">Sample Excel</a>
+          </div>
+          <p class="note">Exported by Keel from its built-in sample team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center">
+      <p class="kicker">Made for the Mac</p>
+      <h2>Native, quick and private</h2>
+      <div class="tiles" style="text-align:left">
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          <h3>Native and fast</h3>
+          <p>Built with SwiftUI, with keyboard shortcuts for the everyday actions.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+          <h3>Light and dark</h3>
+          <p>Follows your Mac's appearance, or pick one in Settings.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <h3>Private by default</h3>
+          <p>Your plans stay on your Mac. No account, no server.</p>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <h3>Signed and up to date</h3>
+          <p>Notarized by Apple, and Keel lets you know when there's a new version.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:24px">
+    <div class="wrap">
+      <div class="center">
+        <p class="kicker">FAQ</p>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Who is Keel for?</summary>
+          <p>Whoever looks after a team's plan: team leads, product and program managers, and anyone preparing the weekly or quarterly review.</p>
+        </details>
+        <details>
+          <summary>What's the difference between an initiative and an activity?</summary>
+          <p>An initiative is a larger piece of work, such as a launch or a redesign, with its own fields like stage, budget or due date. Activities are the pieces of work inside it, each with owners, a status and any fields your team uses.</p>
+        </details>
+        <details>
+          <summary>Where is my data stored?</summary>
+          <p>On your Mac, in Keel's own storage. There's no account to create and nothing is sent to a server.</p>
+        </details>
+        <details>
+          <summary>Can my whole team work in one plan?</summary>
+          <p>Today a Keel plan lives on one Mac. Share it with exports: PDF for reading, Excel for anyone who wants to work with the numbers.</p>
+        </details>
+        <details>
+          <summary>Can I get my data out?</summary>
+          <p>Yes. Any view exports to Excel, with numbers and dates kept as real values.</p>
+        </details>
+        <details>
+          <summary>Which Macs does Keel run on?</summary>
+          <p>Any Mac with macOS 26 or later, Apple silicon or Intel.</p>
+        </details>
+        <details>
+          <summary>How do updates work?</summary>
+          <p>Keel checks for a new version once a day and offers to download it. You can also choose Keel › Check for Updates at any time.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <img src="icon.png" alt="">
+      <h2>Your next planning review, sorted</h2>
+      <p>Download Keel and explore it with the built-in sample team.</p>
+      <a class="button mint js-download" href="https://github.com/hi2karthik/keel-releases/releases/latest/download/Keel.dmg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        Download for Mac
+      </a>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
-      © 2026 Kavi Interactive LLC ·
-      <a href="https://github.com/hi2karthik/keel-releases/releases">Release notes</a>
+      <span>© 2026 Kavi Interactive LLC</span>
+      <span><a href="#features">Features</a><a href="#faq">FAQ</a><a href="https://github.com/hi2karthik/keel-releases/releases">Release notes</a></span>
     </div>
   </footer>
 
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+    <span><strong>Downloading Keel.</strong> When it's done, open Keel.dmg from your Downloads.</span>
+  </div>
+
   <script>
+    // Download buttons fetch the installer directly, so the page stays put; confirm it started.
+    const installer = "https://github.com/hi2karthik/keel-releases/releases/latest/download/Keel.dmg";
+    const toast = document.getElementById("toast");
+    function downloadStarted() {
+      toast.classList.add("show");
+      clearTimeout(downloadStarted.timer);
+      downloadStarted.timer = setTimeout(() => toast.classList.remove("show"), 7000);
+    }
+    document.querySelectorAll(".js-download").forEach(link => link.addEventListener("click", downloadStarted));
+    // keel-project.com/download/ lands here with ?download: start the download from the home page.
+    if (new URLSearchParams(location.search).has("download")) {
+      history.replaceState(null, "", location.pathname + location.hash);
+      location.href = installer;
+      downloadStarted();
+    }
+
     // Show the published version (latest.json is updated with each release).
     fetch("latest.json", { cache: "no-store" })
       .then(response => response.json())
