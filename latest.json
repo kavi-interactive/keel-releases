@@ -1,9 +1,9 @@
 {
-  "version": "0.1.59",
-  "build": 1059,
+  "version": "0.1.61",
+  "build": 1061,
   "minimumSystemVersion": "26.0",
-  "summary": "Edit AI summaries, link test on GitHub with a use-anyway option, and a download half the size",
-  "dmg": "https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.59/Keel.dmg",
+  "summary": "MacOS 26 fixes: no more hang when clicking into text fields, and assignees show their avatars and names",
+  "dmg": "https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.61/Keel.dmg",
   "download": "https://keelplan.app/download/",
-  "notes": "https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.59"
+  "notes": "https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.61"
 }

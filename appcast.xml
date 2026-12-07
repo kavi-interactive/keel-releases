@@ -6,15 +6,15 @@
     <description>Keel updates</description>
     <language>en</language>
     <item>
-      <title>Keel 0.1.59</title>
-      <pubDate>Sun, 06 Dec 2026 20:07:18 GMT</pubDate>
-      <sparkle:version>1059</sparkle:version>
-      <sparkle:shortVersionString>0.1.59</sparkle:shortVersionString>
+      <title>Keel 0.1.61</title>
+      <pubDate>Mon, 07 Dec 2026 06:54:01 GMT</pubDate>
+      <sparkle:version>1061</sparkle:version>
+      <sparkle:shortVersionString>0.1.61</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
       <description><![CDATA[
-<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.59">Release notes on GitHub</a></p>]]></description>
-      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.59/Keel.dmg" type="application/x-apple-diskimage"
-                 sparkle:edSignature="sMfLvKmOtWIx6prAEN/bquUSxzRYfe0UqQKYCu5/rswlR9i/+Ig2ESpJiYbVlnWwRfAkeZPdCeG8CsOjGQI4DA==" length="4212221"/>
+<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.61">Release notes on GitHub</a></p>]]></description>
+      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.61/Keel.dmg" type="application/x-apple-diskimage"
+                 sparkle:edSignature="FFQ1a7lVwUVaC8kav6OfqODVhmCmyJimfeAFA+bJRmkP+LEynmKOa1kv3PjBvGR0KZFDfYIfkp+PqXR6v1Q3Ag==" length="4218238"/>
     </item>
   </channel>
 </rss>
