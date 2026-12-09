@@ -1,9 +1,9 @@
 {
-  "version": "0.1.61",
-  "build": 1061,
+  "version": "0.1.63",
+  "build": 1063,
   "minimumSystemVersion": "26.0",
-  "summary": "MacOS 26 fixes: no more hang when clicking into text fields, and assignees show their avatars and names",
-  "dmg": "https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.61/Keel.dmg",
+  "summary": "Refreshed workspace layout and clearer keyboard focus",
+  "dmg": "https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.63/Keel.dmg",
   "download": "https://keelplan.app/download/",
-  "notes": "https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.61"
+  "notes": "https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.63"
 }

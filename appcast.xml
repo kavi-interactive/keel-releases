@@ -6,15 +6,15 @@
     <description>Keel updates</description>
     <language>en</language>
     <item>
-      <title>Keel 0.1.61</title>
-      <pubDate>Mon, 07 Dec 2026 06:54:01 GMT</pubDate>
-      <sparkle:version>1061</sparkle:version>
-      <sparkle:shortVersionString>0.1.61</sparkle:shortVersionString>
+      <title>Keel 0.1.63</title>
+      <pubDate>Wed, 09 Dec 2026 03:52:56 GMT</pubDate>
+      <sparkle:version>1063</sparkle:version>
+      <sparkle:shortVersionString>0.1.63</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[
-<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.61">Release notes on GitHub</a></p>]]></description>
-      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.61/Keel.dmg" type="application/x-apple-diskimage"
-                 sparkle:edSignature="FFQ1a7lVwUVaC8kav6OfqODVhmCmyJimfeAFA+bJRmkP+LEynmKOa1kv3PjBvGR0KZFDfYIfkp+PqXR6v1Q3Ag==" length="4218238"/>
+      <description><![CDATA[<ul><li>Saved views sit above the activity table. Counts, filters and sorting appear in the footer, and the add-view button stays visible as you scroll through tabs.</li><li>Keyboard focus underlines the saved view’s name. The selected view keeps its rounded tint.</li><li>Members and Fields share a Team section in the sidebar. Initiative icons use their assigned colors.</li><li>Board columns follow the configured workflow, with No value last. Use the + in a column heading to add an activity.</li><li>Collapse Custom fields in the activity inspector to bring notes and comments into view.</li></ul>
+<p><a href="https://github.com/kavi-interactive/keel-releases/releases/tag/v0.1.63">Release notes on GitHub</a></p>]]></description>
+      <enclosure url="https://github.com/kavi-interactive/keel-releases/releases/download/v0.1.63/Keel.dmg" type="application/x-apple-diskimage"
+                 sparkle:edSignature="56WlYxVvoHXm1ltGlBlYNCS4pjmgcFURoSCoPT46eQZ/ihZgVu4mLLrE6YvR4wAqagArFbTmDp/+SELSJr8GAA==" length="4281141"/>
     </item>
   </channel>
 </rss>
